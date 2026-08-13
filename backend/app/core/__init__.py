@@ -1,0 +1,1 @@
+"""Core infrastructure modules (Ollama, Qdrant, context management)."""

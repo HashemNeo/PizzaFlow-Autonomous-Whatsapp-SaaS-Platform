@@ -1,0 +1,19 @@
+[
+  "tests/test_stage1.py::TestContextBudgetManager::test_expand_unloads_experts",
+  "tests/test_stage1.py::TestContextBudgetManager::test_experts_reduce_budget",
+  "tests/test_stage1.py::TestContextBudgetManager::test_kv_cache_math_0_075_mb_per_token",
+  "tests/test_stage1.py::TestContextBudgetManager::test_should_expand_after_20_turns",
+  "tests/test_stage1.py::TestCustomerModel::test_customer_columns",
+  "tests/test_stage1.py::TestCustomerModel::test_customer_wa_id_unique_indexed",
+  "tests/test_stage1.py::TestEmbeddings::test_cache_key_is_deterministic",
+  "tests/test_stage1.py::TestEmbeddings::test_embed_texts_batches_and_caches",
+  "tests/test_stage1.py::TestEmbeddings::test_embed_texts_redis_cache_hit",
+  "tests/test_stage1.py::TestMenuIngestion::test_ingest_menu_upserts_all_items",
+  "tests/test_stage1.py::TestMenuIngestion::test_load_menu_items_has_10_plus_items",
+  "tests/test_stage1.py::TestMenuIngestion::test_search_menu_uses_embed_and_hybrid_search",
+  "tests/test_stage1.py::TestOllamaClient::test_embed_batch",
+  "tests/test_stage1.py::TestOllamaClient::test_generate_payload_includes_num_ctx_and_format",
+  "tests/test_stage1.py::TestOllamaClient::test_get_loaded_models",
+  "tests/test_stage1.py::TestOllamaClient::test_unload_sends_keep_alive_zero",
+  "tests/test_stage1.py::TestOllamaClient::test_vram_guard_blocks_loading_when_over_threshold"
+]

@@ -1,0 +1,1 @@
+"""Vector ingestion package (embeddings + menu pipeline)."""

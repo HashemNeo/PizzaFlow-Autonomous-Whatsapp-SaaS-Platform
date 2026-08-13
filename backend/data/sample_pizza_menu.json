@@ -1,0 +1,149 @@
+{
+  "updated_at": "2026-08-13T18:08:00Z",
+  "items": [
+    {
+      "item_id": "pz_margherita",
+      "name": "Margherita",
+      "category": "classic",
+      "price": 8.5,
+      "ingredients": ["tomato sauce", "fresh mozzarella", "basil"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "mild",
+      "is_vegetarian": true,
+      "is_available": true,
+      "content": "A perfect classic Neapolitan pizza topped with bright San Marzano tomato sauce, creamy fresh mozzarella, and fragrant basil leaves. A timeless, simple, and balanced flavor experience that lets the quality of the ingredients shine."
+    },
+    {
+      "item_id": "pz_pepperoni",
+      "name": "Pepperoni",
+      "category": "classic",
+      "price": 9.75,
+      "ingredients": ["San Marzano tomato sauce", "mozzarella", "double pepperoni"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "medium",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "A bold American classic loaded with spicy double pepperoni over rich San Marzano tomato sauce and a blanket of bubbly mozzarella. Smoky, salty, and satisfyingly savory with a gentle chili-oil kick."
+    },
+    {
+      "item_id": "pizza_bbq_chicken",
+      "name": "BBQ Chicken",
+      "category": "specialty",
+      "price": 10.5,
+      "ingredients": ["bbq sauce base", "mozzarella", "grilled chicken", "red onion", "cilantro"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "medium",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "A smoky-sweet BBQ sauce base topped with mozzarella, tender grilled chicken, crisp red onion, and fresh cilantro. Tangy, lightly charred, and packed with umami goodness."
+    },
+    {
+      "item_id": "pizza_veggie_supreme",
+      "name": "Veggie Supreme",
+      "category": "vegetarian",
+      "price": 9.25,
+      "ingredients": ["tomato sauce", "mozzarella", "bell pepper", "red onion", "black olives", "mushrooms"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "mild",
+      "is_vegetarian": true,
+      "is_available": true,
+      "content": "A colorful garden-loaded pie with tomato sauce, mozzarella, sauteed bell peppers, red onion, briny black olives, and earthy mushrooms. Fresh, hearty, and full of texture with a light herb finish."
+    },
+    {
+      "item_id": "pizza_quattro_formaggi",
+      "name": "Quattro Formaggi",
+      "category": "specialty",
+      "price": 11.0,
+      "ingredients": ["tomato sauce", "mozzarella", "gorgonzola", "parmesan", "ricotta"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "mild",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "A decadent blend of mozzarella, sharp gorgonzola, nutty parmesan, and creamy ricotta over a bright tomato base. Rich, velvety, and wonderfully funky with a bold blue-cheese bite."
+    },
+    {
+      "item_id": "pizza_hawaiian",
+      "name": "Hawaiian",
+      "category": "specialty",
+      "price": 10.25,
+      "ingredients": ["tomato sauce", "mozzarella", "smoked ham", "pineapple", "bacon"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "medium",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "A tropical classic with smoked ham, sweet pineapple, and crispy bacon over tomato sauce and mozzarella. Salty-sweet, savory, and just a little bit controversial (but always delicious)."
+    },
+    {
+      "item_id": "meat_lovers",
+      "name": "Meat Lovers",
+      "category": "specialty",
+      "price": 12.5,
+      "ingredients": ["tomato sauce", "mozzarella", "pepperoni", "sausage", "grilled chicken", "meatballs"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "hot",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "An over-the-top carnivore medley: pepperoni, Italian sausage, seasoned ground beef, and grilled chicken piled on a garlic tomato base with extra mozzarella. Bold, smoky, and juicy with a serious meaty punch."
+    },
+    {
+      "item_id": "pizza_mushroom_truffle",
+      "name": "Mushroom Truffle",
+      "category": "gourmet",
+      "price": 13.0,
+      "ingredients": ["white cream sauce", "mozzarella", "wild mushrooms", "truffle oil", "parmesan"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "mild",
+      "is_vegetarian": true,
+      "is_available": true,
+      "content": "An earthy gourmet masterpiece with a silky white cream sauce, wild mushrooms, shaved parmesan, and a drizzle of aromatic truffle oil. Luxurious, woodsy, and deeply satisfying."
+    },
+    {
+      "item_id": "pizza_marinara",
+      "name": "Pizza Marinara",
+      "category": "classic",
+      "price": 7.5,
+      "ingredients": ["San Marzano tomato sauce", "garlic", "oregano", "extra virgin olive oil"],
+      "allergens": ["gluten"],
+      "spice_level": "medium",
+      "is_vegetarian": true,
+      "is_available": true,
+      "content": "A stripped-back Neapolitan classic: San Marzano tomato sauce, fresh garlic, oregano, and a generous swirl of extra virgin olive oil. Proof that simplicity, done right, is extraordinary."
+    },
+    {
+      "item_id": "pizza_buffalo_chicken",
+      "name": "Buffalo Chicken",
+      "category": "specialty",
+      "price": 10.75,
+      "ingredients": ["buffalo hot sauce", "mozzarella", "grilled chicken", "blue cheese crumbles", "celery"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "hot",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "A fiery buffalo wing-inspired pizza with tangy hot sauce, tender grilled chicken, crunchy celery, and creamy blue cheese crumbles. Spicy, cooling, and packed with classic wing-shack flavor."
+    },
+    {
+      "item_id": "pizza_mediterranean",
+      "name": "Mediterranean",
+      "category": "vegetarian",
+      "price": 10.25,
+      "ingredients": ["tomato sauce", "feta cheese", "kalamata olives", "sun-dried tomatoes", "spinach"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "mild",
+      "is_vegetarian": true,
+      "is_available": true,
+      "content": "A vibrant Mediterranean pie topped with creamy feta, briny kalamata olives, sweet sun-dried tomatoes, and fresh spinach on a rich tomato base. Bright, tangy, and packed with sun-soaked flavor."
+    },
+    {
+      "item_id": "pizza_diavola",
+      "name": "Spicy Diavola",
+      "category": "specialty",
+      "price": 11.25,
+      "ingredients": ["spicy tomato sauce", "mozzarella", "spicy salami", "fresh chili", "honey drizzle"],
+      "allergens": ["dairy", "gluten"],
+      "spice_level": "hot",
+      "is_vegetarian": false,
+      "is_available": true,
+      "content": "A devilishly spicy pizza with fiery calabrese salami, fresh chili, and a drizzle of honey over spicy tomato sauce and mozzarella. Sweet, hot, and addictively intense."
+    }
+  ]
+}
