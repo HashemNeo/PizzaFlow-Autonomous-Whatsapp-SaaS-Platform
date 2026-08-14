@@ -1,0 +1,13 @@
+Classify the following customer message for a pizza order system.
+
+Message: "{message}"
+Customer context: {customer_context}
+
+Return a JSON with fields:
+- intent: one of "new_order", "voice", "query", "complaint"
+- sentiment: one of "happy", "neutral", "angry", "sad"
+- urgency: one of "low", "medium", "high"
+- language: "en" or "other"
+- confidence: float 0-1
+
+Example: {"intent": "new_order", "sentiment": "neutral", "urgency": "medium", "language": "en", "confidence": 0.95}

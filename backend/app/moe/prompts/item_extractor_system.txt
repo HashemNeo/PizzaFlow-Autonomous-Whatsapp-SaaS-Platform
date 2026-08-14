@@ -1,0 +1,18 @@
+Extract pizza order items from this customer message.
+
+Customer message: "{message}"
+Available menu items:
+{menu_text}
+
+Instructions:
+1. Identify only items that exactly match or semantically match the menu items above
+2. Handle unit counting: "three large pepperoni" -> quantity: 3, item: "Pepperoni"
+3. "large" or "small" before item names indicate size, not separate items
+4. "extra" toppings are additional items if not already included
+5. Return JSON with fields:
+   - items: list of item names (from menu above only)
+   - subtotal: float total price
+   - warnings: list of validation warnings
+   - quantities: dict mapping item name to quantity (default 1 if mentioned)
+
+Example output: {"items": ["Pepperoni"], "subtotal": 9.75, "warnings": [], "quantities": {"Pepperoni": 3}}

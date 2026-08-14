@@ -1,0 +1,90 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\Pharo\OneDrive\Desktop\Pizza Flow\backend
+configfile: pytest.ini
+plugins: anyio-4.14.2, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+backend\tests\test_stage1.py::TestOllamaClient::test_generate_payload_includes_num_ctx_and_format PASSED [  5%]
+backend\tests\test_stage1.py::TestOllamaClient::test_embed_batch PASSED  [ 11%]
+backend\tests\test_stage1.py::TestOllamaClient::test_unload_sends_keep_alive_zero PASSED [ 16%]
+backend\tests\test_stage1.py::TestOllamaClient::test_get_loaded_models PASSED [ 22%]
+backend\tests\test_stage1.py::TestOllamaClient::test_vram_guard_blocks_loading_when_over_threshold PASSED [ 27%]
+backend\tests\test_stage1.py::TestContextBudgetManager::test_kv_cache_math_0_075_mb_per_token PASSED [ 33%]
+backend\tests\test_stage1.py::TestContextBudgetManager::test_experts_reduce_budget PASSED [ 38%]
+backend\tests\test_stage1.py::TestContextBudgetManager::test_should_expand_after_20_turns PASSED [ 44%]
+backend\tests\test_stage1.py::TestContextBudgetManager::test_expand_unloads_experts PASSED [ 50%]
+backend\tests\test_stage1.py::TestEmbeddings::test_embed_texts_batches_and_caches PASSED [ 55%]
+backend\tests\test_stage1.py::TestEmbeddings::test_embed_texts_redis_cache_hit PASSED [ 61%]
+backend\tests\test_stage1.py::TestEmbeddings::test_cache_key_is_deterministic PASSED [ 66%]
+backend\tests\test_stage1.py::TestMenuIngestion::test_load_menu_items_has_10_plus_items PASSED [ 72%]
+backend\tests\test_stage1.py::TestMenuIngestion::test_ingest_menu_upserts_all_items PASSED [ 77%]
+backend\tests\test_stage1.py::TestMenuIngestion::test_search_menu_uses_embed_and_hybrid_search PASSED [ 83%]
+backend\tests\test_stage1.py::TestCustomerModel::test_customer_columns PASSED [ 88%]
+backend\tests\test_stage1.py::TestCustomerModel::test_customer_wa_id_unique_indexed PASSED [ 94%]
+backend\tests\test_stage1.py::test_embed_pizza_description_and_search FAILED [100%]
+
+================================== FAILURES ===================================
+___________________ test_embed_pizza_description_and_search ___________________
+
+    @pytest.mark.integration
+    @pytest.mark.asyncio
+    async def test_embed_pizza_description_and_search():
+        """End-to-end: ingest menu, embed a query, search for similar items."""
+        store_id = "test_stage1"
+    
+        # 1. Ingest the sample menu
+>       summary = await ingest_menu(store_id=store_id, menu_path=DEFAULT_MENU_PATH)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_stage1.py:363: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\vector_ingestion\ingest_menu.py:91: in ingest_menu
+    await qdrant.upsert_points(store_id, vectors, payloads, ids=ids)
+backend\app\core\vector_db.py:116: in upsert_points
+    await self.client.upsert(collection_name=collection, points=points)
+..\..\..\AppData\Roaming\Python\Python314\site-packages\qdrant_client\async_qdrant_client.py:903: in upsert
+    return await self._client.upsert(
+..\..\..\AppData\Roaming\Python\Python314\site-packages\qdrant_client\async_qdrant_remote.py:1037: in upsert
+    await self.openapi_client.points_api.upsert_points(
+..\..\..\AppData\Roaming\Python\Python314\site-packages\qdrant_client\http\api\points_api.py:800: in upsert_points
+    return await self._build_for_upsert_points(
+..\..\..\AppData\Roaming\Python\Python314\site-packages\qdrant_client\http\api_client.py:187: in request
+    return await self.send(request, type_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <qdrant_client.http.api_client.AsyncApiClient object at 0x0000028612B8D550>
+request = <Request('PUT', 'http://localhost:6333/collections/store_test_stage1/points?wait=true')>
+type_ = <class 'qdrant_client.http.models.models.InlineResponse2008'>
+
+    async def send(self, request: Request, type_: Type[T]) -> T:
+        response = await self.middleware(request, self.send_inner)
+    
+        if response.status_code == 429:
+            retry_after_s = response.headers.get("Retry-After", None)
+            try:
+                resp = response.json()
+                message = resp["status"]["error"] if resp["status"] and resp["status"]["error"] else ""
+            except Exception:
+                message = ""
+    
+            if retry_after_s:
+                raise ResourceExhaustedResponse(message, retry_after_s)
+    
+        if response.status_code in [200, 201, 202]:
+            try:
+                return parse_as_type(response.json(), type_)
+            except ValidationError as e:
+                raise ResponseHandlingException(e)
+>       raise UnexpectedResponse.for_response(response)
+E       qdrant_client.http.exceptions.UnexpectedResponse: Unexpected Response: 400 (Bad Request)
+E       Raw response content:
+E       b'{"status":{"error":"Format error in JSON body: value pz_margherita is not a valid point ID, valid values are either an unsigned integer or a UUID"},"time":0.0}'
+
+..\..\..\AppData\Roaming\Python\Python314\site-packages\qdrant_client\http\api_client.py:222: UnexpectedResponse
+=========================== short test summary info ===========================
+FAILED backend\tests\test_stage1.py::test_embed_pizza_description_and_search
+======================== 1 failed, 17 passed in 9.06s =========================

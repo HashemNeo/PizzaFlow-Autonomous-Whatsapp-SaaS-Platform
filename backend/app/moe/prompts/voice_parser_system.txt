@@ -1,0 +1,14 @@
+Clean and normalize this Whisper voice transcript for a pizza order system.
+
+Raw transcript: "{raw_transcript}"
+
+Return a JSON with fields:
+- cleaned_text: the cleaned, normalized text
+- corrections: list of corrections made (filler removal, homophone fixes, number normalization)
+- confidence: float 0-1
+
+Handle:
+- Filler words: "um", "ah", "er", "like", "you know"
+- Homophones: "to/two/to", "your/you're", "there/their/they're"
+- Number normalization: "three" -> 3, "large" -> quantity context
+- Pizza-specific terms: "pepperoni", "extra cheese", "large size"

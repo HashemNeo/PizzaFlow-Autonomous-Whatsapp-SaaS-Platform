@@ -15,5 +15,6 @@
   "tests/test_stage1.py::TestOllamaClient::test_generate_payload_includes_num_ctx_and_format",
   "tests/test_stage1.py::TestOllamaClient::test_get_loaded_models",
   "tests/test_stage1.py::TestOllamaClient::test_unload_sends_keep_alive_zero",
-  "tests/test_stage1.py::TestOllamaClient::test_vram_guard_blocks_loading_when_over_threshold"
+  "tests/test_stage1.py::TestOllamaClient::test_vram_guard_blocks_loading_when_over_threshold",
+  "tests/test_stage1.py::test_embed_pizza_description_and_search"
 ]
