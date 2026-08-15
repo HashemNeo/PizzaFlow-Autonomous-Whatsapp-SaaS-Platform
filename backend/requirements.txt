@@ -10,3 +10,4 @@ pydantic-settings>=2.7
 python-dotenv>=1.0
 pytest>=8.4
 pytest-asyncio>=0.26
+python-socketio>=5.11
